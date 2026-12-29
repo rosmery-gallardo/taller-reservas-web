@@ -2,6 +2,8 @@
 
 **[Ver la demo en vivo](https://rosmery-gallardo.github.io/taller-reservas-web/)**
 
+![Listado de talleres de Escuela Forma con filtros por disciplina, precio y plazas libres](docs/captura.png)
+
 Front en **Angular** para consultar y reservar talleres de una escuela de diseño ficticia. Consume la API REST del proyecto Laravel [taller-reservas](https://github.com/rosmery-gallardo/taller-reservas). El diseño está inspirado en la Bauhaus: formas geométricas, colores primarios y tipografía geométrica.
 
 ## Qué demuestra
