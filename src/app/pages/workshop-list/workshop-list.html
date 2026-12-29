@@ -38,7 +38,7 @@
               </div>
               <div class="card__meta">
                 <span>{{ w.price_cents / 100 | currency: 'EUR' }}</span>
-                <span>{{ w.seats_left > 0 ? w.seats_left + ' plazas' : 'Completo' }}</span>
+                <span>{{ w.seats_left === 0 ? 'Completo' : w.seats_left === 1 ? '1 plaza' : w.seats_left + ' plazas' }}</span>
               </div>
             </a>
           }

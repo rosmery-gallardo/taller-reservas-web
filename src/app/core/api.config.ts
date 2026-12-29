@@ -7,7 +7,7 @@ export const API_URL = new InjectionToken<string>('API_URL', {
 });
 
 /**
- * Modo demo: datos de ejemplo en memoria en lugar de la API.
+ * Modo demo: datos de ejemplo en el navegador en lugar de la API.
  * Se activa solo en GitHub Pages (no hay servidor PHP) o añadiendo ?demo a la URL.
  */
 export function isDemoMode(): boolean {

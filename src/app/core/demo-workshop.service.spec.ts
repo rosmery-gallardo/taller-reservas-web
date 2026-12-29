@@ -1,11 +1,14 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
-import { DemoWorkshopService } from './demo-workshop.service';
+import { clearDemoBookings, DemoWorkshopService } from './demo-workshop.service';
 
 describe('DemoWorkshopService', () => {
   let service: DemoWorkshopService;
 
-  beforeEach(() => (service = new DemoWorkshopService()));
+  beforeEach(() => {
+    localStorage.clear();
+    service = new DemoWorkshopService();
+  });
 
   it('filters workshops by discipline', async () => {
     const list = await firstValueFrom(service.list('tipografia'));
@@ -17,6 +20,23 @@ describe('DemoWorkshopService', () => {
     await firstValueFrom(service.book('tipografia-geometrica-con-reticula', { name: 'Ana', email: 'a@b.es', seats: 3 }));
     const w = await firstValueFrom(service.get('tipografia-geometrica-con-reticula'));
     expect(w.seats_left).toBe(7);
+  });
+
+  it('keeps the bookings after a reload, without personal data', async () => {
+    const slug = 'tipografia-geometrica-con-reticula';
+    await firstValueFrom(service.book(slug, { name: 'Ana', email: 'a@b.es', seats: 3 }));
+
+    const reloaded = await firstValueFrom(new DemoWorkshopService().get(slug));
+    expect(reloaded.seats_left).toBe(7);
+    expect(JSON.stringify({ ...localStorage })).not.toContain('a@b.es');
+
+    clearDemoBookings();
+    expect((await firstValueFrom(new DemoWorkshopService().get(slug))).seats_left).toBe(10);
+  });
+
+  it('starts from scratch if the stored data is damaged', async () => {
+    localStorage.setItem('taller-reservas-demo', '{no es json');
+    expect((await firstValueFrom(new DemoWorkshopService().list())).length).toBe(6);
   });
 
   it('rejects a booking over capacity with a 422, like the API', async () => {

@@ -7,7 +7,7 @@ import {
   LOCALE_ID,
   provideBrowserGlobalErrorListeners,
 } from '@angular/core';
-import { provideRouter, withComponentInputBinding } from '@angular/router';
+import { provideRouter, withComponentInputBinding, withHashLocation } from '@angular/router';
 import { routes } from './app.routes';
 import { isDemoMode } from './core/api.config';
 import { DemoWorkshopService } from './core/demo-workshop.service';
@@ -18,7 +18,8 @@ registerLocaleData(localeEs);
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideRouter(routes, withComponentInputBinding()),
+    // GitHub Pages no conoce las rutas de Angular: con # el enlace a un taller no da 404.
+    provideRouter(routes, withComponentInputBinding(), ...(isDemoMode() ? [withHashLocation()] : [])),
     provideHttpClient(withFetch()),
     { provide: LOCALE_ID, useValue: 'es' },
     { provide: DEFAULT_CURRENCY_CODE, useValue: 'EUR' },

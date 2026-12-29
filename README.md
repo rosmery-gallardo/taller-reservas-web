@@ -15,7 +15,7 @@ Front en **Angular** para consultar y reservar talleres de una escuela de diseñ
 - Paso de parámetros de ruta a componentes con `withComponentInputBinding()`.
 - Fechas y precios en formato español (`LOCALE_ID`, `DatePipe`, `CurrencyPipe`).
 - **Sass** con variables compartidas y estilos por componente.
-- **Modo demo** para GitHub Pages: un `DemoWorkshopService` con la misma interfaz que el servicio real y datos en memoria. Se cambia por inyección de dependencias, sin tocar los componentes.
+- **Modo demo** para GitHub Pages: un `DemoWorkshopService` con la misma interfaz que el servicio real, datos de ejemplo y las reservas guardadas en `localStorage`. Se cambia por inyección de dependencias, sin tocar los componentes.
 - **Tests unitarios** de los servicios con `HttpTestingController` (Vitest).
 - **Despliegue continuo** con GitHub Actions: cada push a `main` pasa los tests y publica la demo.
 

@@ -24,7 +24,7 @@
 
       <form class="form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
         <h2>Reservar plaza</h2>
-        <p>Quedan <strong>{{ w.seats_left }}</strong> de {{ w.capacity }} plazas.</p>
+        <p>{{ w.seats_left === 1 ? 'Queda' : 'Quedan' }} <strong>{{ w.seats_left }}</strong> de {{ w.capacity }} plazas.</p>
 
         <label for="name">Nombre</label>
         <input id="name" formControlName="name" autocomplete="name" />

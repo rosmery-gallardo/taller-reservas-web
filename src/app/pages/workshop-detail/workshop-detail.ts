@@ -46,7 +46,8 @@ export class WorkshopDetail implements OnInit {
 
     this.service.book(this.slug(), this.form.getRawValue()).subscribe({
       next: (booking) => {
-        this.success.set(`¡Reserva confirmada para ${booking.seats} persona(s)! Te esperamos en el taller.`);
+        const people = booking.seats === 1 ? '1 persona' : `${booking.seats} personas`;
+        this.success.set(`¡Reserva confirmada para ${people}! Te esperamos en el taller.`);
         this.form.reset({ name: '', email: '', seats: 1 });
         this.sending.set(false);
         this.load();

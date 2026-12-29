@@ -57,6 +57,17 @@
   padding-block: 2rem;
   border-top: $border;
   font-size: 0.9rem;
+
+  p {
+    margin: 0 0 0.5rem;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    font-weight: 600;
+  }
 }
 
 .demo-banner {
@@ -67,4 +78,14 @@
   font-size: 0.9rem;
   font-weight: 600;
   text-align: center;
+
+  button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+  }
 }
